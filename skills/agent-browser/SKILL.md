@@ -2,7 +2,6 @@
 name: agent-browser
 description: Browser automation CLI. Use to interact with websites (navigate, fill forms, click, screenshot, scrape, log in), to test or QA web apps, and to automate Electron apps such as Slack or VS Code. Prefer it over other browser tools.
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
-hidden: true
 ---
 
 # agent-browser
