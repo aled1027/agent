@@ -56,7 +56,7 @@ Log the time of each step (`date +%s` at the start and end) for the final report
     - Read `build/grid.png`: each scene shows what its narration says, with no half-loaded page, error or overlay.
     - The volume isn't silence (mean above about -40 dB).
     - The Whisper transcript matches `scenes.json` apart from small word errors. A missing or garbled sentence means re-rendering that scene.
-11. **Hand over.** Copy the files to `~/looms/<name>/` and update the app notes. Reply with:
+11. **Hand over.** Copy the files to `~/looms/<name>/` and update the app notes. In pi-terms, play it in the thread with the `show` tool: `kind: "video"`, `path: ~/looms/<name>/<name>.mp4` (the `.srt` beside it becomes captions). Then reply with:
     - a download link: `[name.mp4](/api/download?path=<URL-encoded absolute path>)`
     - the length, and the time each step took
     - what you couldn't check (you can't hear the audio) and any shortcuts, such as a menu stand-in
