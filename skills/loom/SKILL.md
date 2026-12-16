@@ -30,15 +30,15 @@ Log the time of each step (`date +%s` at the start and end) for the final report
 1. **Preflight.** `bash $SCRIPTS/preflight.sh`. If it fails, stop and say what is missing. Its espeak-ng warning doesn't block.
 2. **Story.** Read the feature (diff, UI copy, tooltips). Pick one concrete question the feature answers, and open with it.
 3. **Script.** Write `DEMO/scenes.json`: `[{"id": "01_intro", "text": "..."}]`, ids in playing order.
-   - Quick (default): about 60 s, 4 to 6 scenes, 150 to 180 words. Polished (on request): 1 to 3 minutes.
-   - At 1.2× Kokoro speaks about 180 words per minute. Write for the ear: short sentences, numbers spelled out where they read oddly.
+   - Quick (default): about 60 s, 4 to 6 scenes, 180 to 220 words. Polished (on request): 1 to 3 minutes.
+   - At 1.5× Kokoro speaks about 220 words per minute. Write for the ear: short sentences, numbers spelled out where they read oddly.
    - Say what the viewer sees, when they see it. Name controls by their on-screen label.
 4. **Approval.** Show one line per scene (what is shown, the one claim it makes) and wait for "go". Skip it if the user said "just make it" or isn't around.
 5. **Voice, in the background.** The recording only needs the text, so start the voice and keep working:
    ```bash
    export SCRIPTS=… DEMO=…; nohup bash $SCRIPTS/python $SCRIPTS/narrate.py $DEMO > $DEMO/narrate.log 2>&1 &
    ```
-   Speaks at 1.2× by default (`--speed`). About 10 s to start, then faster than real time. Voices: `af_heart` (default, US), `am_michael`, `bf_emma` (British); pass `--voice`. Re-render one scene with `--only <id>`.
+   Speaks at 1.5× by default (`--speed`). About 10 s to start, then faster than real time. Voices: `af_heart` (default, US), `am_michael`, `bf_emma` (British); pass `--voice`. Re-render one scene with `--only <id>`.
 6. **Check selectors in one pass.** Open each page with `agent-browser open <url>` and `agent-browser snapshot -i`, and pick stable CSS selectors (ids, `name=`, `data-*`, `aria-label`) for every action. Refs like `@e12` change on each load, so never use them in the scenario. Write new ones into the app notes.
 7. **Scenario.** Write `DEMO/scenario.py` from `~/.pi/agent/skills/loom/references/example_scenario.py`. Viewport `demo.viewport(1280, 800)`.
    - Cue with `s.at("word")`. Punctuation is its own token, so cue `"October"`, not `"October,"`; use `nth=` when a word repeats.

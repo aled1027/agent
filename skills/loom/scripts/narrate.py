@@ -1,6 +1,6 @@
 """Renders each scene's narration with Kokoro, plus per-word timestamps.
 
-    bash python narrate.py <workdir> [--voice af_heart] [--speed 1.2] [--only 03_range 07_first]
+    bash python narrate.py <workdir> [--voice af_heart] [--speed 1.5] [--only 03_range 07_first]
 
 Reads <workdir>/scenes.json: [{"id": "01_intro", "text": "..."}, ...]
 Writes <workdir>/tts/<id>.wav (24 kHz) and <workdir>/tts/<id>.words.json ([{"w", "s", "e"}], seconds).
@@ -20,7 +20,7 @@ torch.set_num_threads(os.cpu_count() or 4)  # torch defaults to physical cores; 
 parser = argparse.ArgumentParser()
 parser.add_argument("workdir", type=Path)
 parser.add_argument("--voice", default="af_heart")
-parser.add_argument("--speed", type=float, default=1.2)  # 1.0 felt slow for looms
+parser.add_argument("--speed", type=float, default=1.5)  # 1.0 felt slow for looms
 parser.add_argument("--only", nargs="*", help="scene ids to re-render")
 args = parser.parse_args()
 
