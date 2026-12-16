@@ -29,7 +29,7 @@ Log the time of each step (`date +%s` at the start and end) for the final report
 
 1. **Preflight.** `bash $SCRIPTS/preflight.sh`. If it fails, stop and say what is missing. Its espeak-ng warning doesn't block.
 2. **Story.** Read the feature (diff, UI copy, tooltips). Pick one concrete question the feature answers, and open with it.
-3. **Script.** Write `DEMO/scenes.json`: `[{"id": "01_intro", "text": "..."}]`, ids in playing order.
+3. **Script.** Write `DEMO/scenes.json`: `[{"id": "01_intro", "title": "The question", "text": "..."}]`, ids in playing order. Each `title` (2 to 5 words) becomes a chapter in the player.
    - Quick (default): about 60 s, 4 to 6 scenes, 180 to 220 words. Polished (on request): 1 to 3 minutes.
    - At 1.5× Kokoro speaks about 220 words per minute. Write for the ear: short sentences, numbers spelled out where they read oddly.
    - Say what the viewer sees, when they see it. Name controls by their on-screen label.
@@ -56,7 +56,7 @@ Log the time of each step (`date +%s` at the start and end) for the final report
     - Read `build/grid.png`: each scene shows what its narration says, with no half-loaded page, error or overlay.
     - The volume isn't silence (mean above about -40 dB).
     - The Whisper transcript matches `scenes.json` apart from small word errors. A missing or garbled sentence means re-rendering that scene.
-11. **Hand over.** Copy the files to `~/looms/<name>/` and update the app notes. In pi-terms, play it in the thread with the `show` tool: `kind: "video"`, `path: ~/looms/<name>/<name>.mp4` (the `.srt` beside it becomes captions). Then reply with:
+11. **Hand over.** Copy the mp4, srt, scenes.json and scenario.py to `~/looms/<name>/` and update the app notes. Copy `build/<name>.chapters.json` too. In pi-terms, play it in the thread with the `show` tool: `kind: "video"`, `path: ~/looms/<name>/<name>.mp4`, a short `title`, and a one-sentence `summary`. The `.srt` and `.chapters.json` beside it become captions, transcript and chapters. The user can comment on a moment; it arrives as `[at m:ss in recording <id>]`, so look at that frame with the `recording` tool. Then reply with:
     - a download link: `[name.mp4](/api/download?path=<URL-encoded absolute path>)`
     - the length, and the time each step took
     - what you couldn't check (you can't hear the audio) and any shortcuts, such as a menu stand-in

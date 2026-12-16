@@ -6,7 +6,7 @@ Needs, per take, <workdir>/<take>.mp4 and either <take>.holds.json (an untimed r
 <take>.timeline.json (a timed one), both written by recorder.py, and <workdir>/tts/<scene>.wav +
 .words.json (written by narrate.py). An untimed take is stretched here: the frame at each hold point
 is frozen until the narration reaches that point's cue word.
-Writes <workdir>/build/<out>.mp4 (burned-in subtitles plus a soft subtitle track) and <out>.srt.
+Writes <workdir>/build/<out>.mp4 (burned-in subtitles plus a soft subtitle track), <out>.srt and <out>.chapters.json.
 Burns subtitles in with Pillow images and an overlay, so ffmpeg needs no libass or drawtext.
 """
 import argparse
@@ -155,6 +155,11 @@ for i, (scene, at) in enumerate(placed):
     filters.append(f"[{i}:a]aresample=48000,adelay={ms}|{ms}[a{i}]")
 filters.append("".join(f"[a{i}]" for i in range(len(placed))) +
                f"amix=inputs={len(placed)}:normalize=0,apad,atrim=0:{total:.3f}[out]")
+# Chapters for pi-terms' loom player: one per scene, titled by scenes.json "title" or the id after its number.
+titles = {sc["id"]: sc.get("title") for sc in json.loads((SP / "scenes.json").read_text())}
+(OUT / f"{args.out}.chapters.json").write_text(json.dumps([
+    {"at": round(at, 2), "title": titles.get(scene) or scene.split("_", 1)[-1].replace("_", " ").capitalize()}
+    for scene, at in placed], indent=1))
 run("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]",
     "-ac", "2", "-c:a", "aac", "-b:a", "192k", OUT / "narration.m4a")
 
