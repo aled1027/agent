@@ -6,11 +6,7 @@ const path = require('path');
 const { DEFAULT_MODE, normalizeMode, normalizePersistedMode } = require('./ponytail-config');
 
 const INDEPENDENT_MODES = new Set(['review']);
-// ponytail's skills ship with pi-terms. Its installer links ~/.local/bin/pi-terms to <checkout>/bin/pi-terms,
-// so that link finds the checkout wherever it lives. Without it, getFallbackInstructions() applies.
-function skillPath() {
-  return path.join(fs.realpathSync(path.join(require('os').homedir(), '.local', 'bin', 'pi-terms')), '..', '..', 'skills', 'ponytail', 'SKILL.md');
-}
+const SKILL_PATH = path.join(__dirname, '..', '..', '..', 'skills', 'ponytail', 'SKILL.md');
 
 function filterSkillBodyForMode(body, mode) {
   const effectiveMode = normalizeMode(mode) || DEFAULT_MODE;
@@ -89,7 +85,7 @@ function getPonytailInstructions(mode) {
 
   try {
     return 'PONYTAIL MODE ACTIVE — level: ' + effectiveMode + '\n\n' +
-      filterSkillBodyForMode(fs.readFileSync(skillPath(), 'utf8'), effectiveMode);
+      filterSkillBodyForMode(fs.readFileSync(SKILL_PATH, 'utf8'), effectiveMode);
   } catch (e) {
     return getFallbackInstructions(effectiveMode);
   }
