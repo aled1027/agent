@@ -6,7 +6,8 @@ const path = require('path');
 const { DEFAULT_MODE, normalizeMode, normalizePersistedMode } = require('./ponytail-config');
 
 const INDEPENDENT_MODES = new Set(['review']);
-const SKILL_PATH = path.join(__dirname, '..', '..', '..', 'skills', 'ponytail', 'SKILL.md');
+// ponytail's skills ship with pi-terms; terminal pi reads them from that checkout.
+const SKILL_PATH = path.join(require('os').homedir(), 'git', 'aled1027', 'pi-terms', 'skills', 'ponytail', 'SKILL.md');
 
 function filterSkillBodyForMode(body, mode) {
   const effectiveMode = normalizeMode(mode) || DEFAULT_MODE;
