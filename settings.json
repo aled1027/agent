@@ -1,16 +1,12 @@
 {
-  "lastChangelogVersion": "1.4.0",
-  "theme": "light",
+  "lastChangelogVersion": "1.9.0",
+  "theme": "system",
   "editorPaddingX": 1,
   "transport": "auto",
   "quietStartup": true,
   "treeFilterMode": "default",
   "defaultProvider": "claude-code",
   "defaultModel": "claude-opus-5-5",
-  "enabledModels": [
-    "openai-codex/*",
-    "anthropic/*"
-  ],
   "voice": {
     "version": 2,
     "enabled": true,
@@ -36,7 +32,7 @@
     }
   },
   "hideThinkingBlock": false,
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "high",
   "packages": [
     "npm:pi-web-access",
     "npm:pi-cost",
@@ -47,5 +43,10 @@
   "warnings": {
     "anthropicExtraUsage": false
   },
-  "deviceId": "0dcf9c49-a6a8-4eae-ad2a-f0ec44c1c66f"
+  "deviceId": "9a3d287a-b6db-439d-9495-4db0e1dd939c",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-cost\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.7.0"
+  }
 }

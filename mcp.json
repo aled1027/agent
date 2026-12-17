@@ -1,14 +1,18 @@
 {
   "mcpServers": {
-    "linear": { "url": "https://mcp.linear.app/mcp" },
-    "xcodebuild": {
-      "command": "/Users/alexledger/.vite-plus/bin/xcodebuildmcp",
-      "args": ["mcp"]
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
     },
     "anki": {
       "command": "npx",
-      "args": ["-y", "@ankimcp/anki-mcp-server@0.24.2", "--stdio"],
-      "env": { "ANKI_CONNECT_URL": "http://localhost:8765" },
+      "args": [
+        "-y",
+        "@ankimcp/anki-mcp-server@0.24.2",
+        "--stdio"
+      ],
+      "env": {
+        "ANKI_CONNECT_URL": "http://localhost:8765"
+      },
       "timeout": 30,
       "toolExposure": {
         "guiBrowse": "hidden",
