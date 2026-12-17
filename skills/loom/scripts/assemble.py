@@ -27,6 +27,7 @@ parser.add_argument("--size", default="1280x800")
 parser.add_argument("--no-burn", dest="burn", action="store_false", help="skip burning subtitles into the picture (faster); a soft track is always added")
 parser.add_argument("--out", default="demo")
 parser.add_argument("--font", default=next((font for font in FONTS if Path(font).exists()), None))
+parser.add_argument("--subs", choices=["bottom", "top"], default="bottom", help="where burned subtitles sit; top for apps with an input at the bottom")
 parser.add_argument("--canvas", default="0xE5E7EB", help="background behind takes of another size, e.g. a phone")
 args = parser.parse_args()
 if args.font is None:
@@ -231,7 +232,7 @@ for i, (start, end, text) in enumerate(cues):
     lines = wrap(text)
     box_w = max(font.getlength(line) for line in lines) + 48
     box_h = line_height * len(lines) + 24
-    x0, y0 = (W - box_w) / 2, H - 48 - box_h
+    x0, y0 = (W - box_w) / 2, (48 if args.subs == "top" else H - 48 - box_h)
     draw.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=12, fill=(17, 17, 28, 210))
     for n, line in enumerate(lines):
         draw.text((W / 2, y0 + 12 + n * line_height + line_height / 2), line, font=font, fill="white", anchor="mm")

@@ -51,7 +51,7 @@ Log the time of each step (`date +%s` at the start and end) for the final report
    ```bash
    export SCRIPTS=… DEMO=…; bash $SCRIPTS/python $SCRIPTS/assemble.py $DEMO --takes <take> ... --out <name>
    ```
-   Subtitles are burned into the picture by default, and also go in as a soft track and an `.srt`. `--no-burn` skips burning (a few seconds faster).
+   Subtitles are burned into the picture by default, and also go in as a soft track and an `.srt`. `--no-burn` skips burning (a few seconds faster). `--subs top` moves them to the top, for apps with an input or toolbar at the bottom.
 10. **Check.** `bash $SCRIPTS/check.sh $DEMO <name>`. Then:
     - Read `build/grid.png`: each scene shows what its narration says, with no half-loaded page, error or overlay.
     - The volume isn't silence (mean above about -40 dB).
