@@ -1,4 +1,4 @@
-"""Joins recorded takes, places each scene's narration at its recorded start and burns in subtitles.
+"""Joins recorded takes, places each scene's narration at its recorded start, and adds a subtitle track (burned in with --burn).
 
     bash python assemble.py <workdir> --takes desktop phone outro [--size 1440x900] [--out demo] [--font <a .ttf>]
 
@@ -6,7 +6,7 @@ Needs, per take, <workdir>/<take>.mp4 and either <take>.holds.json (an untimed r
 <take>.timeline.json (a timed one), both written by recorder.py, and <workdir>/tts/<scene>.wav +
 .words.json (written by narrate.py). An untimed take is stretched here: the frame at each hold point
 is frozen until the narration reaches that point's cue word.
-Writes <workdir>/build/<out>.mp4 (burned-in subtitles plus a soft subtitle track), <out>.srt and <out>.chapters.json.
+Writes <workdir>/build/<out>.mp4 (a soft subtitle track; burned in too with --burn), <out>.srt and <out>.chapters.json.
 Burns subtitles in with Pillow images and an overlay, so ffmpeg needs no libass or drawtext.
 """
 import argparse
@@ -24,7 +24,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("workdir", type=Path)
 parser.add_argument("--takes", nargs="+", required=True)
 parser.add_argument("--size", default="1280x800")
-parser.add_argument("--no-burn", dest="burn", action="store_false", help="skip burning subtitles into the picture (faster); a soft track is always added")
+parser.add_argument("--burn", action="store_true", help="also burn subtitles into the picture, for players that ignore caption tracks; pi-terms draws its own, toggleable")
 parser.add_argument("--out", default="demo")
 parser.add_argument("--font", default=next((font for font in FONTS if Path(font).exists()), None))
 parser.add_argument("--subs", choices=["bottom", "top"], default="bottom", help="where burned subtitles sit; top for apps with an input at the bottom")
